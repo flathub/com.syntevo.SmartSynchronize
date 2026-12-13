@@ -1,7 +1,7 @@
 # syntevo SmartSynchronize
 
-[SmartSynchronize][uri-smartsynchronize-home] is a multi-platform file and
-directory compare tool. It allows you to compare files or perform 3-way-merges,
+[SmartSynchronize][uri-smartsynchronize-home] is a multi-platform dual-pane file manager,
+file and directory compare tool. It allows you to compare files or perform 3-way-merges,
 both with the ability to edit the file contents.
 
 [uri-smartsynchronize-home]: https://www.syntevo.com/smartsynchronize/ "Comparing Directories the Smart Way"
