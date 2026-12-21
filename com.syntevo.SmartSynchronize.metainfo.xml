@@ -12,7 +12,7 @@
         <name>syntevo GmbH</name>
     </developer>
     <update_contact>smartsynchronize@syntevo.com</update_contact>
-    <content_rating type="oars-1.1" />
+    <content_rating type="oars-1.1"/>
     <description>
         <p>
             SmartSynchronize is a multi-platform file and directory compare tool. It allows you to compare
@@ -42,6 +42,9 @@
         </screenshot>
     </screenshots>
     <releases>
+        <release version="4.7.0" date="2026-11-25">
+            <description></description>
+        </release>
         <release version="4.6.3" date="2025-09-29">
             <url>https://www.syntevo.com/smartsynchronize/whats-new/</url>
         </release>
