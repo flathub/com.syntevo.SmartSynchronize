@@ -1,6 +1,6 @@
 app-id: com.syntevo.SmartSynchronize
 runtime: org.freedesktop.Platform
-runtime-version: '25.08'
+runtime-version: "25.08"
 sdk: org.freedesktop.Sdk
 command: smartsynchronize
 separate-locales: false
@@ -8,44 +8,33 @@ tags:
   - proprietary
 finish-args:
   - --allow=devel
-  - --env=SMARTSYNCHRONIZE_JAVA_HOME=/app/extra/jre
   - --device=dri
+  - --env=SMARTSYNCHRONIZE_JAVA_HOME=/app/jre
   - --filesystem=home
   - --share=ipc
   - --socket=x11
   - --talk-name=org.freedesktop.Flatpak
 modules:
-
   - name: smartsynchronize
     build-commands:
-      - install -Dm644 ${FLATPAK_ID}.desktop -t /app/share/applications/
-      - install -Dm644 ${FLATPAK_ID}.metainfo.xml -t /app/share/metainfo/
-      - install -Dm644 ${FLATPAK_ID}.svg -t /app/share/icons/hicolor/scalable/apps/
-      - install -Dm755 post-install-setup.sh /app/bin/apply_extra
-      - install -Dm755 entrypoint.sh /app/bin/smartsynchronize
+      - bsdtar -C /app -f smartsynchronize-linux.tar.gz -x -z --strip-components=2
+      - install -D -m 644 /app/bin/smartsynchronize.svg /app/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg
+      - install -D -m 644 -t /app/share/metainfo/ ${FLATPAK_ID}.metainfo.xml
+      - install -D -m 644 -t /app/share/applications/ ${FLATPAK_ID}.desktop
+      - install -D -m 755 entrypoint.sh /app/bin/smartsynchronize
     buildsystem: simple
     sources:
-      - type: extra-data
-        filename: smartsynchronize.tar.gz
-        sha256: 17e62baf4dbd9cf9e70af144848c60797968cadd8944a4b0f2e3a65724962b3a
-        size: 46392200
-        url: https://www.syntevo.com/downloads/smartsynchronize/smartsynchronize-linux-4_6_3.tar.gz
-        x-checker-data:
-          type: anitya
-          project-id: 393496
-          url-template: https://download.syntevo.com/smartsynchronize/smartsynchronize-${version0}_${version1}_${version2}-linux-amd64.tar.gz
       - type: file
         path: com.syntevo.SmartSynchronize.desktop
       - type: file
         path: com.syntevo.SmartSynchronize.metainfo.xml
       - type: file
-        path: com.syntevo.SmartSynchronize.svg
-      - type: script
-        commands:
-          - exec env "/app/extra/bin/smartsynchronize.sh" "$@"
-        dest-filename: entrypoint.sh
-      - type: script
-        commands:
-          - bsdtar -x -f smartsynchronize.tar.gz --strip-components=1
-          - rm smartsynchronize.tar.gz
-        dest-filename: post-install-setup.sh
+        path: entrypoint.sh
+      - type: file
+        dest-filename: smartsynchronize-linux.tar.gz
+        sha256: d9610a0618dd83d691e604c08c355a0a051e07187b138fca9bd89678b7bc1bcc
+        url: https://download.syntevo.com/smartsynchronize/smartsynchronize-4_6_4-linux-amd64.tar.gz
+        x-checker-data:
+          project-id: 393496
+          type: anitya
+          url-template: https://download.syntevo.com/smartsynchronize/smartsynchronize-${version0}_${version1}_${version2}-linux-amd64.tar.gz
